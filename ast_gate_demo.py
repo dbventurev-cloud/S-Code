@@ -1,5 +1,5 @@
 import ast 
-Risky = {"eval", "exec","compile"}
+RISKY = {"eval", "exec","compile"}
 tests = ["eval(1)", "exec('a=2')", "x=1"]
 for code in tests:
     tree = ast.parse(code)
