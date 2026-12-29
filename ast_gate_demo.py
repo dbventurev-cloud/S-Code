@@ -79,6 +79,8 @@ def _is_sequence_node(node, seq_vars):
         return True
     if isinstance(node, ast.Name) and node.id in seq_vars:
         return True
+    if isinstance(node,ast.BinOp) and isinstance(node.op, (ast.Mult, ast.Add)):
+            return _is_sequence_node(node.left,seq_vars) or _is_sequence_node(node.right,seq_vars)
     return False
 
 
