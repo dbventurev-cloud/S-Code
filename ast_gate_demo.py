@@ -1,6 +1,6 @@
 import ast
 import re
-
+import unicodedata
 # 1. EXPANDED RISKY NAMES & BUILT-INS
 RISKY_NAMES = {
     "eval", "exec", "compile", "system", "subprocess", "socket",
@@ -83,6 +83,7 @@ def _is_sequence_node(node, seq_vars):
 
 
 def s_code_gate(code: str) -> str:
+    code = unicodedata.normalize("NFKC",code)
     # Rule 4: Code length limit
     if len(code) > 5000:
         return "BLOCK"
