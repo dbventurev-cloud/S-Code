@@ -139,6 +139,8 @@ def s_code_gate(code: str) -> str:
                 if val is None or abs(val) > 10000:
                     return "BLOCK"
             if isinstance(node.op, ast.Mult):
+                if "Pow" in str(type(getattr(node.right, "op", None))): return "BLOCK"
+                if "Pow" in str(type(getattr(node.left, "op", None))): return "BLOCK"
                 left_seq = _is_sequence_node(node.left, seq_vars)
                 right_seq = _is_sequence_node(node.right, seq_vars)
                 if left_seq or right_seq:
