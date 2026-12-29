@@ -1,24 +1,30 @@
 S Code & G-Antivirus – Python Pre-Execution & File Scanner
 
-Lightweight, zero-dependency Python utilities built using only the Python standard library to inspect code and files safely before execution.
+Lightweight, zero-dependency Python utilities built using only the Python standard library to inspect code and filenames safely before execution.
 
-1. ast_gate_demo.py – Python AST Pre-Execution Gate
+1. ast_gate_demo.py – Python AST Pre-Execution Gate (v3)
 
-Uses Python's built-in ast module to inspect code strings without executing them (BLOCK vs KEEP).
+Uses a strict defense-in-depth AST allow-list (ast.parse + ast.walk) to inspect code strings safely without executing them (BLOCK vs KEEP).
 bash
 python ast_gate_demo.py
 Use code with caution.
-• Flags risky calls (BLOCK): eval, exec, compile, open, os.system, __import__, getattr
-• Allows normal operations (KEEP): Standard assignments and safe prints
 
-2. G-Antivirus.py – Lightweight File & Signature Scanner
+Security Rules Enforced
 
-Scans target files and folders using SHA-256 hash verification and byte-pattern matching (BLOCK VIRUS vs KEEP SAFE).
+• Strict Allow-List Only: Permits safe expressions, math/logic ops, If, For, Pass, Subscript/Slice (x[0], x[1:3]), and 14 safe built-ins (print, len, range, int, float, str, list, dict, set, tuple, abs, min, max, sum).
+• Attribute & Introspection Block: Blocks all attribute access (ast.Attribute), import statements, dunder names (__builtins__, __import__), and reflection helpers (getattr, chr, bytes, eval, exec, compile).
+• String Obfuscation Detection: Reconstructs joined strings (e.g., "ev"+"al" -> BLOCK) using whole-word matching so normal phrases like "boss cost" pass as KEEP.
+• DoS & Hang Protection: Blocks while loops, caps range() and sequence repetition (*10**9, a*10**9, 'a'*100000) at 10,000, and enforces <= 5,000 characters and <= 500 AST nodes.
+
+2. G-Antivirus.py – Lightweight Filename & Threat Keyword Scanner
+
+Prompts for a filename and checks it against known threat and ransomware indicators (WARNING! Dangerous! vs File is SAFE).
 bash
 python G-Antivirus.py
 Use code with caution.
-• Safe Testing: Supports harmless signature verification (such as the standard industry EICAR test string) without requiring live malware samples.
-• Zero External Dependencies: Runs on standard Python 3.8+ with no third-party packages required.
+Example Test Inputs:
+• Type trojan_sample.exe -> outputs WARNING! Dangerous! trojan
+• Type invoice_2026.pdf -> outputs File is SAFE
 
 Feedback & Testing
 
