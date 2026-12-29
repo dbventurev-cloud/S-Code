@@ -50,7 +50,7 @@ def _eval_num(node):
         base = _eval_num(node.left)
         exp = _eval_num(node.right)
         if base is not None and exp is not None:
-            if abs(base) > 10 and exp > 10:
+            if abs(base) > 10 or exp > 10:
                 return 10**9
             try:
                 return base ** exp
