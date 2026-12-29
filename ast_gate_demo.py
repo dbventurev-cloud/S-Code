@@ -129,6 +129,8 @@ def s_code_gate(code: str) -> str:
                 return "BLOCK"
 
         # Rule 4: DoS / Hang checks (Pow & both-sides sequence Mult > 10000 or unknown var)
+        if isinstance(node,ast.AugAssign) and isinstance(node.op, (ast.Mult, ast.Pow)):
+            return "BLOCK"
         if isinstance(node, ast.BinOp):
             if isinstance(node.op, ast.Pow):
                 val = _eval_num(node)
