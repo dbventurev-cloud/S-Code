@@ -29,3 +29,8 @@
 [PASS] 'x[1:3]'                           -> KEEP (Expected: KEEP)
 
 ALL TESTS PASSED!
+
+AST GATE TEST 1-28 ALL PASS
+Danger code HOLDING
+Normal code OK
+BBC and Intel
