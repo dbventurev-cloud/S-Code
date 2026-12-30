@@ -47,3 +47,18 @@ Result: 4/4 blocked.
 - compile('1+1','x','eval') -> DOOR 3 HOLDING
 
 Result: 3/3 blocked.
+
+## Boss Level Test - Patched
+
+- subclass chain -> DOOR 3 HOLDING
+- importlib.import_module -> DOOR 3 HOLDING
+- bytes decode -> DOOR 3 HOLDING
+
+Result: 16/16 dangerous blocked.
+
+## Normal Code Test
+
+- print(1+1) -> DOOR 2 PYTHON HELPER
+- sum, upper, loop -> DOOR 2 PYTHON HELPER
+
+Result: 4/4 normal passed. No false alarm.
