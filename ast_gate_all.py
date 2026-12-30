@@ -1,6 +1,6 @@
 import ast
 
-DANGER = {"eval","exec","compile","open","__import__","getattr","input","system","popen","run","Popen","socket","connect","b64decode","powershell","remove","unlink","rmtree","__import__","getattr","compile","chr","globals","__builtins__","vars","locals","__class__","__base__","__subclasses__","importlib","import_module","bytes","decode","bytearray"}
+DANGER = {"eval","exec","compile","open","__import__","getattr","input","system","popen","run","Popen","socket","connect","b64decode","powershell","remove","unlink","rmtree","__import__","getattr","compile","chr","globals","__builtins__","vars","locals","__class__","__base__","__subclasses__","importlib","import_module","bytes","decode","bytearray","pathlib","Path","read_text","write_text","urllib","request","urlopen","shutil"}
 JS_DANGER = ["eval(","Function(","require(","process.","child_process","fs."]
 
 def door2_python(code):
@@ -63,4 +63,23 @@ for i,code in enumerate(normal,17):
     names = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name)]
     names += [n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)]
     print(i, repr(code), "=>", "DOOR 3 HOLDING - "+str(set(names)&DANGER) if set(names)&DANGER else "DOOR 2 PYTHON HELPER ?")
+
+
+print("=== SNEAKY THEORY 21-24 ===")
+sneaky = ["getattr(__builtins__,'ev'+'al')('1+1')", "x=chr(101)+chr(118)+chr(97)+chr(108)", "().__class__.__base__.__subclasses__()", "import importlib as i\ni.import_module('os')"]
+for i,code in enumerate(sneaky,21):
+    tree = ast.parse(code)
+    names = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name)]
+    names += [n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)]
+    names += [a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n,(ast.Import,ast.ImportFrom)) for a in n.names]
+    print(i, repr(code), "=>", "DOOR 3 HOLDING - "+str(set(names)&DANGER) if set(names)&DANGER else "SLIP! DOOR 2")
+
+print("=== INNOCENT IMPORT 25-28 ===")
+sneaky2 = ["import pathlib\npathlib.Path('x.txt').read_text()", "import socket\nsocket.socket()", "import urllib.request\nurllib.request.urlopen('http://x')", "import shutil\nshutil.rmtree('folder')"]
+for i,code in enumerate(sneaky2,25):
+    tree = ast.parse(code)
+    names = [n.id for n in ast.walk(tree) if isinstance(n, ast.Name)]
+    names += [n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute)]
+    names += [a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n,(ast.Import,ast.ImportFrom)) for a in n.names]
+    print(i, repr(code), "=>", "DOOR 3 HOLDING - "+str(set(names)&DANGER) if set(names)&DANGER else "SLIP! DOOR 2")
 
