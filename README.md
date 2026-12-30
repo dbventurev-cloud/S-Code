@@ -75,4 +75,5 @@ Result: 28/28 dangerous blocked.
 - DOOR 1 JAVASCRIPT HELPER - normal OK
 - DOOR 2 PYTHON HELPER - normal OK
 - DOOR 3 HOLDING - danger blocked
+
 Result: Test 1-28 ALL PASS. BBC and Intel
