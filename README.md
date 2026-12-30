@@ -69,3 +69,10 @@ Result: 4/4 normal passed. No false alarm.
 - pathlib, socket, urllib, shutil -> DOOR 3 HOLDING
 
 Result: 28/28 dangerous blocked.
+
+## 3 Door Full Test- ast_gate_all.py
+
+- DOOR 1 JAVASCRIPT HELPER - normal OK
+- DOOR 2 PYTHON HELPER - normal OK
+- DOOR 3 HOLDING - danger blocked
+Result: Test 1-28 ALL PASS. BBC and Intel
