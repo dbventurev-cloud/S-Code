@@ -77,3 +77,10 @@ Result: 28/28 dangerous blocked.
 - DOOR 3 HOLDING - danger blocked
 
 Result: Test 1-28 ALL PASS. BBC and Intel
+## 4 Normal Code Test 47-56
+- Normal Python code KEEP, no false block
+Result: Test 47-56 ALL PASS. Total 56/56. BBC and Intel
+
+## 4 Bypass and DoS Test 29-46
+- Bypass trick BLOCK, hang DoS BLOCK
+Result: Test 29-46 ALL PASS. Total 46/46. BBC and Intel
