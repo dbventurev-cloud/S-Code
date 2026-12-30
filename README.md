@@ -84,3 +84,8 @@ Result: Test 47-56 ALL PASS. Total 56/56. BBC and Intel
 ## 4 Bypass and DoS Test 29-46
 - Bypass trick BLOCK, hang DoS BLOCK
 Result: Test 29-46 ALL PASS. Total 46/46. BBC and Intel
+
+## 5 Final 3 Door Test 57-66
+- JS normal Door 1, Python normal Door 2, danger Door 3
+- Empty and broken code no crash
+Result: Test 1-66 ALL PASS. BBC and Intel
