@@ -62,3 +62,10 @@ Result: 16/16 dangerous blocked.
 - sum, upper, loop -> DOOR 2 PYTHON HELPER
 
 Result: 4/4 normal passed. No false alarm.
+Paste this boss:
+## Final Boss 21-28 - Patched
+
+- codecs, pickle, marshal -> DOOR 3 HOLDING
+- pathlib, socket, urllib, shutil -> DOOR 3 HOLDING
+
+Result: 28/28 dangerous blocked.
