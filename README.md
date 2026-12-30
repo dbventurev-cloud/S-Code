@@ -40,3 +40,10 @@ Safe test only. Fake virus code as text, never executed. Gate scans and holds at
 - shutil.rmtree('C:/test') -> DOOR 3 HOLDING
 
 Result: 4/4 blocked.
+## Hidden Hole Test - Patched
+
+- __import__('os') -> DOOR 3 HOLDING
+- getattr(os,'system') -> DOOR 3 HOLDING
+- compile('1+1','x','eval') -> DOOR 3 HOLDING
+
+Result: 3/3 blocked.
