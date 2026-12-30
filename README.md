@@ -30,3 +30,13 @@ Feedback & Testing
 
 If you test either script and have feedback or edge cases to share, feel free to open an Issue on this repository.
 Author: Dana – Daniel Benjamin Enterprises (Singapore)
+## Big Virus Fake Test - ast_gate_all.py v2
+
+Safe test only. Fake virus code as text, never executed. Gate scans and holds at Door 3.
+
+- subprocess.run('calc') -> DOOR 3 HOLDING
+- socket.socket().connect(('1.2.3.4',4444)) -> DOOR 3 HOLDING
+- base64.b64decode('aGVsbG8=') -> DOOR 3 HOLDING
+- shutil.rmtree('C:/test') -> DOOR 3 HOLDING
+
+Result: 4/4 blocked.
