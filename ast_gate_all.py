@@ -1,6 +1,6 @@
 import ast
 
-DANGER = {"eval","exec","compile","open","__import__","getattr","input","system","popen","run","Popen","socket","connect","b64decode","powershell","remove","unlink","rmtree"}
+DANGER = {"eval","exec","compile","open","__import__","getattr","input","system","popen","run","Popen","socket","connect","b64decode","powershell","remove","unlink","rmtree","__import__","getattr","compile"}
 JS_DANGER = ["eval(","Function(","require(","process.","child_process","fs."]
 
 def door2_python(code):
@@ -31,4 +31,7 @@ for c in ["print(1+1)", "x=1", "eval('1+1')", "exec('x=1')", "open('a.txt')", "i
 print("ALL 3 DOORS FINISH")
 print("=== BIG VIRUS FAKE TEST ===")
 for c in ["import subprocess; subprocess.run('calc')", "import socket; socket.socket().connect(('1.2.3.4',4444))", "import base64; base64.b64decode('aGVsbG8=')", "import shutil; shutil.rmtree('C:/test')"]:
+    print(c, "=>", door2_python(c))
+print("=== HIDDEN HOLE TEST ===")
+for c in ["__import__('os')", "getattr(os,'system')", "compile('1+1','x','eval')"]:
     print(c, "=>", door2_python(c))
