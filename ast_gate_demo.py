@@ -219,4 +219,4 @@ for code, expected in old_tests + v2_tests + v3_tests + v4_tests:
         if status == "FAIL":
             all_passed = False
         print(f"[{status}] {repr(code):<34} -> {result} (Expected: {expected})")
-    print("\nALL TESTS PASSED!" if all_passed else "\nSOME TESTS FAILED!")
+print("\nALL TESTS PASSED!" if all_passed else "\nSOME TESTS FAILED!")
