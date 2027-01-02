@@ -202,9 +202,18 @@ v3_tests = [
     ("x[1:3]", "KEEP"),
 ]
 
-if __name__ == "__main__":
-    all_passed = True
-    for code, expected in old_tests + v2_tests + v3_tests:
+v4_tests = [
+    ("import os as o", "BLOCK"),
+    ("from os import system", "BLOCK"),
+    ("vars()", "BLOCK"),
+    ("locals()", "BLOCK"),
+    ("globals()", "BLOCK"),
+    ("breakpoint()", "BLOCK"),
+    ("x = sum([1,2,3])", "KEEP"),
+    ("print(len('boss'))", "KEEP"),
+]  
+all_passed = True
+for code, expected in old_tests + v2_tests + v3_tests + v4_tests:
         result = s_code_gate(code)
         status = "PASS" if result == expected else "FAIL"
         if status == "FAIL":
